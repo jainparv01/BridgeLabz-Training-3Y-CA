@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Q1 - Live Product Search</title><link rel="stylesheet" href="../styles.css"><script src="https://code.jquery.com/jquery-3.7.1.min.js"></script></head>
+<body><main class="container"><h1>Q1. Real-Time Live Search</h1><p class="muted">Search products as you type.</p><input id="search" type="search" placeholder="Search products..." autocomplete="off"><p id="loading" class="muted" hidden>Loading products…</p><section id="results" class="cards" aria-live="polite"></section></main>
+<script>
+$(function(){
+ let timer;
+ const $search=$("#search"), $loading=$("#loading"), $results=$("#results");
+ function searchProducts(){
+   const value=$search.val().trim();
+   $loading.prop("hidden",false); $results.empty();
+   $.ajax({url:"http://localhost:3001/products",method:"GET",data:{q:value},dataType:"json"})
+    .done(function(products){
+      $results.empty();
+      if(!products.length){$results.html('<p class="notice">No products found</p>');return;}
+      products.forEach(p=>$results.append(`<article class="card product"><img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.name)}"><div><h3>${escapeHtml(p.name)}</h3><strong>₹${Number(p.price).toLocaleString("en-IN")}</strong></div></article>`));
+    })
+    .fail(()=>{$results.html('<p class="error">Could not load products. Check that Q1 server is running on port 3001.</p>');})
+    .always(()=>$loading.prop("hidden",true));
+ }
+ function escapeHtml(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+ $search.on("input",function(){clearTimeout(timer);timer=setTimeout(searchProducts,250);});
+ searchProducts();
+});
+</script></body></html>

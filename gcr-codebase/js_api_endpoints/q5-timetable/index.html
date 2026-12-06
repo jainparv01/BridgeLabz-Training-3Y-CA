@@ -1,0 +1,22 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Q5 - College Timetable</title><link rel="stylesheet" href="../styles.css"></head>
+<body><main class="container"><h1>Q5. College Timetable Viewer</h1><label for="day">Select weekday</label><select id="day"><option>Monday</option><option>Tuesday</option><option>Wednesday</option><option>Thursday</option><option>Friday</option><option>Saturday</option><option>Sunday</option></select><section id="schedule" class="stack" aria-live="polite">Loading timetable…</section></main>
+<script>
+const daySelect=document.getElementById("day"),schedule=document.getElementById("schedule");
+async function loadTimetable(){
+ const day=daySelect.value;schedule.textContent="Loading timetable…";
+ try{
+  const response=await fetch("http://localhost:3005/timetable?day="+encodeURIComponent(day));
+  if(!response.ok)throw new Error("Request failed");
+  const classes=await response.json();schedule.innerHTML="";
+  if(!classes.length){schedule.innerHTML='<p class="notice">No classes today.</p>';return;}
+  classes.forEach(item=>{
+   const card=document.createElement("article");card.className="card";
+   const subject=document.createElement("h3");subject.textContent=item.subject;
+   const faculty=document.createElement("p");faculty.textContent="Faculty: "+item.faculty;
+   const time=document.createElement("p");time.textContent="Time: "+item.time;
+   card.append(subject,faculty,time);schedule.append(card);
+  });
+ }catch(error){schedule.textContent="Could not load timetable. Check Q5 server on port 3005.";}
+}
+daySelect.addEventListener("change",loadTimetable);loadTimetable();
+</script></body></html>

@@ -1,0 +1,73 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "name": "Aarav"
+    },
+    {
+      "id": 2,
+      "name": "Diya"
+    },
+    {
+      "id": 3,
+      "name": "Kabir"
+    },
+    {
+      "id": 4,
+      "name": "Meera"
+    },
+    {
+      "id": 5,
+      "name": "Rohan"
+    }
+  ],
+  "orders": [
+    {
+      "id": 101,
+      "userId": 1,
+      "total": 1200
+    },
+    {
+      "id": 102,
+      "userId": 2,
+      "total": 850
+    },
+    {
+      "id": 103,
+      "userId": 3,
+      "total": 2100
+    },
+    {
+      "id": 104,
+      "userId": 1,
+      "total": 450
+    },
+    {
+      "id": 105,
+      "userId": 4,
+      "total": 999
+    }
+  ],
+  "products": [
+    {
+      "id": 201,
+      "name": "Notebook"
+    },
+    {
+      "id": 202,
+      "name": "Pen"
+    },
+    {
+      "id": 203,
+      "name": "Backpack"
+    },
+    {
+      "id": 204,
+      "name": "Bottle"
+    },
+    {
+      "id": 205,
+      "name": "Calculator"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Q4 - Multi-API Dashboard</title><link rel="stylesheet" href="../styles.css"></head>
+<body><main class="container"><h1>Q4. Multi-API Dashboard</h1><p class="muted">Counts are loaded concurrently from three endpoints.</p><p id="warning" class="error" role="alert"></p><section class="stats"><article class="stat"><span>Total users</span><strong id="users" class="skeleton">—</strong></article><article class="stat"><span>Total orders</span><strong id="orders" class="skeleton">—</strong></article><article class="stat"><span>Total products</span><strong id="products" class="skeleton">—</strong></article></section></main>
+<script>
+const base="http://localhost:3004";
+async function loadCount(resource){
+ try{const response=await fetch(base+"/"+resource);if(!response.ok)throw new Error("HTTP "+response.status);const data=await response.json();return data.length;}
+ catch(error){return null;}
+}
+async function loadDashboard(){
+ const ids=["users","orders","products"];
+ ids.forEach(id=>document.getElementById(id).classList.add("skeleton"));
+ const [users,orders,products]=await Promise.all([loadCount("users"),loadCount("orders"),loadCount("products")]);
+ const values={users,orders,products};
+ ids.forEach(id=>{const el=document.getElementById(id);el.textContent=values[id]===null?"Unavailable":values[id];el.classList.remove("skeleton");});
+ if(ids.some(id=>values[id]===null))document.getElementById("warning").textContent="Some data could not be loaded.";
+}
+loadDashboard();
+</script></body></html>

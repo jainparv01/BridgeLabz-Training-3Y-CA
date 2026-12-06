@@ -1,0 +1,16 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Q6 - User Registration</title><link rel="stylesheet" href="../styles.css"><script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script></head>
+<body><main class="container narrow"><h1>Q6. User Registration</h1><form id="register"><label for="name">Full name</label><input id="name" name="name" required minlength="2" placeholder="Your name"><label for="email">Email address</label><input id="email" name="email" type="email" required placeholder="you@example.com"><button id="submit" type="submit">Register</button></form><p id="message" role="status"></p></main>
+<script>
+const form=document.getElementById("register"),message=document.getElementById("message"),submit=document.getElementById("submit");
+form.addEventListener("submit",async event=>{
+ event.preventDefault();message.textContent="Checking email…";message.className="muted";submit.disabled=true;
+ const name=document.getElementById("name").value.trim(),email=document.getElementById("email").value.trim();
+ try{
+  const check=await axios.get("http://localhost:3006/users",{params:{email}});
+  if(check.data.length){message.textContent="Email already registered.";message.className="error";return;}
+  await axios.post("http://localhost:3006/users",{name,email});
+  message.textContent="Registration successful.";message.className="success";form.reset();
+ }catch(error){message.textContent="Registration failed. Make sure Q6 server is running on port 3006.";message.className="error";}
+ finally{submit.disabled=false;}
+});
+</script></body></html>

@@ -1,0 +1,53 @@
+{
+  "timetable": [
+    {
+      "id": 1,
+      "day": "Monday",
+      "subject": "Mathematics",
+      "faculty": "Dr. Rao",
+      "time": "09:00 - 10:00"
+    },
+    {
+      "id": 2,
+      "day": "Monday",
+      "subject": "Physics",
+      "faculty": "Prof. Sharma",
+      "time": "10:15 - 11:15"
+    },
+    {
+      "id": 3,
+      "day": "Tuesday",
+      "subject": "Chemistry",
+      "faculty": "Dr. Khan",
+      "time": "09:00 - 10:00"
+    },
+    {
+      "id": 4,
+      "day": "Tuesday",
+      "subject": "English",
+      "faculty": "Ms. Iyer",
+      "time": "10:15 - 11:15"
+    },
+    {
+      "id": 5,
+      "day": "Wednesday",
+      "subject": "Computer Science",
+      "faculty": "Prof. Das",
+      "time": "11:30 - 12:30"
+    },
+    {
+      "id": 6,
+      "day": "Friday",
+      "subject": "Biology",
+      "faculty": "Dr. Sen",
+      "time": "09:00 - 10:00"
+    },
+    {
+      "id": 7,
+      "day": "Thursday",
+      "subject": "Statistics",
+      "faculty": "Dr. Rao",
+      "time": "13:00 - 14:00"
+    }
+  ]
+}

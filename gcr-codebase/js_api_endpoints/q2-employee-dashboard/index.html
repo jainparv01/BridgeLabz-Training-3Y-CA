@@ -1,0 +1,31 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Q2 - Employee Dashboard</title><link rel="stylesheet" href="../styles.css"></head>
+<body><main class="container"><h1>Q2. Employee Status Dashboard</h1><p class="muted">Toggle an employee's active status.</p><div id="message" role="status"></div><div id="employees" class="stack">Loading employees…</div></main>
+<script>
+const API="http://localhost:3002/employees", list=document.getElementById("employees"), message=document.getElementById("message");
+function request(method,url,body,callback){
+ const xhr=new XMLHttpRequest(); xhr.open(method,url); xhr.setRequestHeader("Content-Type","application/json");
+ xhr.onload=()=>callback(xhr.status>=200&&xhr.status<300,xhr);
+ xhr.onerror=()=>callback(false,xhr); xhr.send(body?JSON.stringify(body):null);
+}
+function render(employees){
+ list.innerHTML="";
+ employees.forEach(emp=>{
+  const row=document.createElement("article"); row.className="card employee";
+  const name=document.createElement("strong"); name.textContent=emp.name;
+  const status=document.createElement("span"); status.className="status "+emp.status; status.textContent=emp.status;
+  const button=document.createElement("button"); button.className="toggle"; button.textContent=emp.status==="active"?"Set inactive":"Set active";
+  button.addEventListener("click",()=>{
+   const previous=emp.status, next=previous==="active"?"inactive":"active";
+   emp.status=next; status.textContent=next; status.className="status "+next; button.textContent=next==="active"?"Set inactive":"Set active";
+   button.disabled=true; message.textContent="";
+   request("PATCH",API+"/"+emp.id,{status:next},(ok)=>{
+    button.disabled=false;
+    if(!ok){emp.status=previous;status.textContent=previous;status.className="status "+previous;button.textContent=previous==="active"?"Set inactive":"Set active";message.textContent="Update failed. The previous status has been restored.";message.className="error";}
+    else {message.textContent="Status updated.";message.className="success";}
+   });
+  });
+  row.append(name,status,button); list.append(row);
+ });
+}
+request("GET",API,null,(ok,xhr)=>{if(ok){render(JSON.parse(xhr.responseText));}else{list.textContent="Could not load employees. Check Q2 server on port 3002.";message.className="error";}});
+</script></body></html>

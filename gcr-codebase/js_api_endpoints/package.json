@@ -1,0 +1,20 @@
+{
+  "name": "assignment-10-api-solutions",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Solutions for Assignment 10: APIs and Endpoints",
+  "scripts": {
+    "q1": "json-server --watch q1-live-search/db.json --port 3001",
+    "q2": "json-server --watch q2-employee-dashboard/db.json --port 3002",
+    "q3": "json-server --watch q3-task-manager/db.json --port 3003",
+    "q4": "json-server --watch q4-multi-api/db.json --port 3004",
+    "q5": "json-server --watch q5-timetable/db.json --port 3005",
+    "q6": "json-server --watch q6-registration/db.json --port 3006",
+    "all": "concurrently \"npm run q1\" \"npm run q2\" \"npm run q3\" \"npm run q4\" \"npm run q5\" \"npm run q6\""
+  },
+  "dependencies": {
+    "axios": "^1.7.9",
+    "concurrently": "^9.1.2",
+    "json-server": "0.17.4"
+  }
+}

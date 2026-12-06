@@ -1,0 +1,31 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Q3 - Task Manager</title><link rel="stylesheet" href="../styles.css"><script src="https://code.jquery.com/jquery-3.7.1.min.js"></script></head>
+<body><main class="container"><h1>Q3. Task Manager With Filters</h1><label for="filter">Filter tasks</label><select id="filter"><option value="all">All tasks</option><option value="Low">Low Priority</option><option value="Medium">Medium Priority</option><option value="High">High Priority</option><option value="completed">Completed</option></select><div id="tasks" class="stack" aria-live="polite">Loading tasks…</div><p id="message" role="status"></p></main>
+<script>
+$(function(){
+ const $tasks=$("#tasks"),$message=$("#message");
+ function loadTasks(){
+  const filter=$("#filter").val(), params={};
+  if(filter==="completed") params.completed="true"; else if(filter!=="all") params.priority=filter;
+  $tasks.text("Loading tasks…");
+  $.ajax({url:"http://localhost:3003/tasks",data:params,dataType:"json"})
+   .done(items=>{
+    $tasks.empty();
+    if(!items.length){$tasks.html('<p class="notice">No tasks found.</p>');return;}
+    items.forEach(task=>{
+     const $row=$("<article>").addClass("card task");
+     const $check=$("<input type='checkbox'>").prop("checked",!!task.completed).attr("aria-label","Mark "+task.title+" completed");
+     const $title=$("<span>").text(task.title).toggleClass("done",!!task.completed);
+     const $priority=$("<span>").addClass("pill").text(task.priority+" priority");
+     $check.on("change",function(){
+      const previous=task.completed,next=this.checked;
+      $.ajax({url:"http://localhost:3003/tasks/"+task.id,method:"PATCH",contentType:"application/json",data:JSON.stringify({completed:next})})
+       .done(()=>{$title.toggleClass("done",next);$message.text("Task updated.");})
+       .fail(()=>{$check.prop("checked",previous);$message.text("Could not update task. Please try again.");});
+     });
+     $row.append($check,$title,$priority);$tasks.append($row);
+    });
+   }).fail(()=>$tasks.html('<p class="error">Could not load tasks. Check Q3 server on port 3003.</p>'));
+ }
+ $("#filter").on("change",loadTasks);loadTasks();
+});
+</script></body></html>

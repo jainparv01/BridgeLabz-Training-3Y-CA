@@ -1,0 +1,40 @@
+{
+  "products": [
+    {
+      "id": 1,
+      "name": "Wireless Headphones",
+      "price": 2499,
+      "image": "https://placehold.co/120x90?text=Headphones"
+    },
+    {
+      "id": 2,
+      "name": "Smart Watch",
+      "price": 3999,
+      "image": "https://placehold.co/120x90?text=Watch"
+    },
+    {
+      "id": 3,
+      "name": "Bluetooth Speaker",
+      "price": 1799,
+      "image": "https://placehold.co/120x90?text=Speaker"
+    },
+    {
+      "id": 4,
+      "name": "Laptop Stand",
+      "price": 999,
+      "image": "https://placehold.co/120x90?text=Stand"
+    },
+    {
+      "id": 5,
+      "name": "USB-C Hub",
+      "price": 1499,
+      "image": "https://placehold.co/120x90?text=USB+Hub"
+    },
+    {
+      "id": 6,
+      "name": "Gaming Mouse",
+      "price": 1299,
+      "image": "https://placehold.co/120x90?text=Mouse"
+    }
+  ]
+}
