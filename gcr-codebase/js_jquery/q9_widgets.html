@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Q9 - Multi-jQuery Widgets</title>
+  <style>
+    body{font-family:Arial,sans-serif;max-width:900px;margin:30px auto;padding:0 16px}
+    .widget{padding:18px;border:1px solid #ddd;border-radius:9px;margin:12px 0}.widget.active{background:#e5f2ff;border-color:#3478c7}
+    button{padding:9px 12px;margin:5px;cursor:pointer}#modal{display:none;position:fixed;inset:0;background:#0008;align-items:center;justify-content:center}
+    #modalContent{background:white;padding:25px;border-radius:10px;max-width:320px}
+    [data-tooltip]{border-bottom:1px dotted;cursor:help}
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Dashboard Widgets</h1>
+    <section class="widget" id="carousel"><h2>Carousel</h2><p id="slideText">Slide 1: Welcome to the dashboard</p><button id="nextSlide">Next Slide</button></section>
+    <section class="widget"><h2>Notifications</h2><button id="openModal">Open Notification</button></section>
+    <section class="widget"><h2>Active Widget</h2><p>Click this widget to make it active.</p></section>
+    <section class="widget"><h2>Tooltip Widget</h2><p><span data-tooltip="This tooltip is managed by jQuery version 2.">Hover over this text</span></p></section>
+    <section class="widget"><h2>Help Widget</h2><p>Both jQuery versions can work on this page without overwriting each other.</p></section>
+  </main>
+  <div id="modal" role="dialog" aria-modal="true" aria-label="Notification"><div id="modalContent"><p>You have a new dashboard notification.</p><button id="closeModal">Close</button></div></div>
+  <!-- Load two distinct jQuery versions and release the global $ each time. -->
+  <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+  <script>var jq1 = jQuery.noConflict(true);</script>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script>var jq2 = jQuery.noConflict(true);</script>
+  <script src="q9_widgets.js"></script>
+</body>
+</html>

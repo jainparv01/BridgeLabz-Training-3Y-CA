@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Q7 - Search Courses</title>
+  <style>
+    body{font-family:Arial,sans-serif;max-width:850px;margin:30px auto;padding:0 16px}
+    input{padding:11px;width:min(95%,420px);font-size:16px}.course{padding:14px;margin:10px 0;background:#f1f5f9;border-radius:8px}
+    .match{background:#ffeb83;font-weight:bold}#count{font-weight:bold}
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Find a Course</h1>
+    <label for="search">Search courses</label><br>
+    <input id="search" type="search" placeholder="Search by course name or topic">
+    <button id="clear">Clear Search</button>
+    <p id="count" aria-live="polite">5 courses found</p>
+    <section id="courseList" aria-label="Courses">
+      <article class="course"><h2>JavaScript Fundamentals</h2><p>Learn variables, functions, and modern JavaScript.</p></article>
+      <article class="course"><h2>HTML and CSS Essentials</h2><p>Build structured and responsive web pages.</p></article>
+      <article class="course"><h2>Python for Beginners</h2><p>Start programming with Python basics.</p></article>
+      <article class="course"><h2>React Development</h2><p>Create interactive user interfaces with React.</p></article>
+      <article class="course"><h2>Database and SQL</h2><p>Store, query, and manage relational data.</p></article>
+    </section>
+  </main>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script><script src="q7_courses.js"></script>
+</body>
+</html>

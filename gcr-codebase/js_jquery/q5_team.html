@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Q5 - Team Members Directory</title>
+  <style>
+    body{font-family:Arial,sans-serif;max-width:900px;margin:30px auto;padding:0 16px}
+    .department{border:1px solid #ddd;padding:16px;margin:14px 0;border-radius:9px}
+    .members{display:flex;flex-wrap:wrap;gap:10px}.employee{padding:12px;background:#f1f4f8;border-radius:7px;min-width:145px}
+    .employee.highlight{background:#ffefad;outline:2px solid #d49b00}.contact{display:none;font-size:13px;color:#444}
+    .manager{font-weight:bold;cursor:pointer}.department-title{cursor:pointer}
+    button{margin:5px;padding:8px 12px}
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Team Directory</h1>
+    <button id="randomEmployee">Select Random Employee</button>
+    <button id="collapseTeam">Collapse / Expand Team</button>
+    <section class="department">
+      <h2 class="department-title">Engineering</h2>
+      <div class="team">
+        <div class="employee"><p class="manager">Aarav - Engineering Manager</p><p class="contact">Email: aarav@example.com</p>
+          <div class="members">
+            <div class="employee"><p>Diya - Developer</p><p class="contact">Email: diya@example.com</p></div>
+            <div class="employee"><p>Rohan - Tester</p><p class="contact">Email: rohan@example.com</p></div>
+            <div class="employee"><p>Meera - Designer</p><p class="contact">Email: meera@example.com</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="department">
+      <h2 class="department-title">Marketing</h2>
+      <div class="team">
+        <div class="employee"><p class="manager">Ishita - Marketing Manager</p><p class="contact">Email: ishita@example.com</p>
+          <div class="members">
+            <div class="employee"><p>Kabir - Content Writer</p><p class="contact">Email: kabir@example.com</p></div>
+            <div class="employee"><p>Anaya - SEO Specialist</p><p class="contact">Email: anaya@example.com</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script><script src="q5_team.js"></script>
+</body>
+</html>

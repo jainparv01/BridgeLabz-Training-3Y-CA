@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Q3 - Interactive FAQ</title>
+  <style>
+    body{font-family:Arial,sans-serif;max-width:850px;margin:30px auto;padding:0 16px}
+    .faq-item{border:1px solid #ddd;border-radius:8px;margin:12px 0;padding:14px}
+    .question{cursor:pointer;margin:0}.answer{display:none;padding-top:10px}
+    .question:hover{color:#1769aa}.answer input{padding:8px;width:min(95%,350px)}
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Frequently Asked Questions</h1>
+    <section class="faq-item"><h2 class="question">What is this website?</h2><div class="answer"><p>It is a learning platform with practical resources.</p><label>Ask a follow-up: <input type="text" placeholder="Type your question"></label></div></section>
+    <section class="faq-item"><h2 class="question">How do I create an account?</h2><div class="answer"><p>Use the registration page and complete the form.</p><label>Ask a follow-up: <input type="text" placeholder="Type your question"></label></div></section>
+    <section class="faq-item"><h2 class="question">Are the lessons beginner-friendly?</h2><div class="answer"><p>Yes, lessons begin with foundational concepts.</p><label>Ask a follow-up: <input type="text" placeholder="Type your question"></label></div></section>
+    <section class="faq-item"><h2 class="question">Can I learn at my own pace?</h2><div class="answer"><p>Yes, you can revisit the material whenever you need.</p><label>Ask a follow-up: <input type="text" placeholder="Type your question"></label></div></section>
+    <section class="faq-item"><h2 class="question">How can I contact support?</h2><div class="answer"><p>Send a message through the Contact page.</p><label>Ask a follow-up: <input type="text" placeholder="Type your question"></label></div></section>
+  </main>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script><script src="q3_faq.js"></script>
+</body>
+</html>

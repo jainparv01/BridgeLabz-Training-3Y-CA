@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Q4 - Special Offer Banner</title>
+  <style>
+    body{font-family:Arial,sans-serif;margin:30px;background:#f7f7fb}.banner{padding:24px;margin:14px 0;border-radius:10px;background:#e6f1ff;border:1px solid #b8d4f5}
+    .banner:nth-of-type(2){background:#fff0d9}.banner:nth-of-type(3){background:#e4f7e9}
+    button{margin:4px;padding:8px 12px;cursor:pointer}
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Special Offers</h1>
+    <div class="controls">
+      <button id="hide">Hide first</button><button id="show">Show all</button>
+      <button id="slideUp">Slide Up first</button><button id="slideDown">Slide Down first</button>
+      <button id="fadeOut">Fade Out first</button><button id="fadeIn">Fade In first</button>
+    </div>
+    <section id="banners" aria-label="Promotional banners">
+      <article class="banner"><h2>Welcome Offer</h2><p>Save 10% on your first order.</p></article>
+      <article class="banner"><h2>Learning Bundle</h2><p>Get more courses at a special price.</p></article>
+      <article class="banner"><h2>Weekend Deal</h2><p>Enjoy limited-time weekend savings.</p></article>
+    </section>
+    <p id="rotationStatus" aria-live="polite">Automatic banner rotation is active.</p>
+  </main>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script><script src="q4_offers.js"></script>
+</body>
+</html>

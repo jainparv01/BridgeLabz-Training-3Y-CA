@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Q2 - Product Highlight</title>
+  <style>
+    body{font-family:Arial,sans-serif;margin:30px;background:#f6f7f9;color:#222}
+    .products{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px}
+    .product{background:white;border:1px solid #ddd;border-radius:10px;padding:16px;cursor:pointer}
+    .product.highlight{background:#fff2c6;border:2px solid #e2a400}
+    .product[data-discount="true"]{border-top:5px solid #20a36b}
+    .details{display:none;color:#555}.favorite{float:right;border:0;background:none;font-size:22px;cursor:pointer}
+    .favorite.selected{color:#e11d48}
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Featured Products</h1>
+    <p>Click a product to highlight it. Hover to view details and use the heart to favorite.</p>
+    <section class="products" aria-label="Product list">
+      <article class="product" data-stock="in" data-discount="true"><button class="favorite" aria-label="Favorite">♡</button><h2>Wireless Headphones</h2><p>₹1,999</p><p class="details">Bluetooth 5.3, 30-hour battery life.</p></article>
+      <article class="product" data-stock="out" data-discount="false"><button class="favorite" aria-label="Favorite">♡</button><h2>Smart Watch</h2><p>₹2,499</p><p class="details">Fitness tracking and notifications.</p></article>
+      <article class="product" data-stock="in" data-discount="true"><button class="favorite" aria-label="Favorite">♡</button><h2>Bluetooth Speaker</h2><p>₹1,299</p><p class="details">Portable speaker with rich sound.</p></article>
+      <article class="product" data-stock="in" data-discount="false"><button class="favorite" aria-label="Favorite">♡</button><h2>USB-C Hub</h2><p>₹899</p><p class="details">Seven useful ports in one hub.</p></article>
+      <article class="product" data-stock="out" data-discount="true"><button class="favorite" aria-label="Favorite">♡</button><h2>Gaming Mouse</h2><p>₹1,099</p><p class="details">Adjustable DPI and ergonomic design.</p></article>
+    </section>
+  </main>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="q2_products.js"></script>
+</body>
+</html>

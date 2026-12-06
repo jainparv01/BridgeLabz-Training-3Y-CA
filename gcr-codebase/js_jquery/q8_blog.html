@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Q8 - Dynamic Blog Posts</title>
+  <style>
+    body{font-family:Arial,sans-serif;max-width:850px;margin:30px auto;padding:0 16px}
+    .post{padding:16px;margin:12px 0;border:1px solid #ddd;border-radius:9px}.post.featured{background:#fff4ce;border-color:#e0b53c}
+    .tag{display:inline-block;background:#e6edff;color:#244b9b;padding:4px 8px;margin:4px;border-radius:12px;font-size:13px}
+    button{padding:9px 12px;margin:4px;cursor:pointer}
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Blog Post Manager</h1>
+    <div>
+      <button id="addPost">Add New Post</button><button id="prependPost">Prepend Featured Post</button>
+      <button id="removePost">Remove Last Post</button><button id="addTag">Add Tag to First Post</button>
+      <button id="highlight">Highlight Keyword Posts</button>
+    </div>
+    <section id="posts" aria-label="Blog posts">
+      <article class="post"><h2>Learning JavaScript</h2><p>JavaScript helps make websites interactive.</p></article>
+      <article class="post"><h2>CSS Layout Tips</h2><p>Use Flexbox and Grid to create responsive layouts.</p></article>
+      <article class="post"><h2>Getting Started with jQuery</h2><p>jQuery makes DOM manipulation convenient.</p></article>
+      <article class="post"><h2>Web Development Roadmap</h2><p>Practice HTML, CSS, JavaScript, and projects.</p></article>
+      <article class="post"><h2>Writing Clean Code</h2><p>Readable code is easier to maintain.</p></article>
+    </section>
+  </main>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script><script src="q8_blog.js"></script>
+</body>
+</html>

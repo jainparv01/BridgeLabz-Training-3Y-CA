@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Q6 - Event Subscription Panel</title>
+  <style>
+    body{font-family:Arial,sans-serif;max-width:800px;margin:30px auto;padding:0 16px}
+    li{padding:10px;margin:7px 0;background:#f2f5f8;border-radius:7px;list-style:none}
+    .topic{margin-right:12px}button{margin-right:6px}#message{color:#16743b;min-height:24px}
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Event Subscription Panel</h1>
+    <p>Manage the topics for which you want notifications.</p>
+    <label for="topicInput">New topic</label>
+    <input id="topicInput" type="text" placeholder="e.g. Workshops">
+    <button id="addTopic">Add Topic</button>
+    <ul id="topicList">
+      <li><span class="topic">Technology Updates</span><button class="subscribe">Subscribe</button><button class="remove">Remove</button></li>
+      <li><span class="topic">Webinars</span><button class="subscribe">Subscribe</button><button class="remove">Remove</button></li>
+      <li><span class="topic">Workshops</span><button class="subscribe">Subscribe</button><button class="remove">Remove</button></li>
+      <li><span class="topic">Product News</span><button class="subscribe">Subscribe</button><button class="remove">Remove</button></li>
+      <li><span class="topic">Community Events</span><button class="subscribe">Subscribe</button><button class="remove">Remove</button></li>
+    </ul>
+    <p id="message" aria-live="polite"></p>
+  </main>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script><script src="q6_subscriptions.js"></script>
+</body>
+</html>
